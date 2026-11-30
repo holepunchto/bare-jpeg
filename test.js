@@ -127,6 +127,15 @@ test('encode should throw on rgba data shorter than the dimensions', (t) => {
   }, /RGBA data is too short/i)
 })
 
+test('encode accepts pixel data in a wider typed array', (t) => {
+  const data = Uint8Array.from({ length: 2 * 2 * 4 }, (_, i) => i * 16)
+
+  t.alike(
+    jpeg.encode({ width: 2, height: 2, data: new Uint32Array(data.buffer) }),
+    jpeg.encode({ width: 2, height: 2, data })
+  )
+})
+
 test('readHeader of a .jpg', (t) => {
   const image = require('./test/fixtures/grapefruit.jpg', {
     with: { type: 'binary' }
