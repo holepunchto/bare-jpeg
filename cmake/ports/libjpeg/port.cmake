@@ -7,7 +7,7 @@ else()
 endif()
 
 declare_port(
-  "github:libjpeg-turbo/libjpeg-turbo#3.2.1"
+  "github:libjpeg-turbo/libjpeg-turbo#3.2.2"
   jpeg
   BYPRODUCTS ${lib}
   ARGS
